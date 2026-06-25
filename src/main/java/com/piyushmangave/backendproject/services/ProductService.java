@@ -1,5 +1,6 @@
 package com.piyushmangave.backendproject.services;
 
+import com.piyushmangave.backendproject.exceptions.ProductNotFoundException;
 import com.piyushmangave.backendproject.models.Product;
 
 import java.util.List;
@@ -10,5 +11,5 @@ public interface ProductService
 
     List<Product> getAllProducts();
 
-    Product partialUpdateProduct(Long productId, Product product);
+    Product partialUpdateProduct(Long productId, Product product) throws ProductNotFoundException;
 }
