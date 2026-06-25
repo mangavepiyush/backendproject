@@ -1,6 +1,7 @@
 package com.piyushmangave.backendproject.controllers;
 
 import com.piyushmangave.backendproject.dtos.products.*;
+import com.piyushmangave.backendproject.exceptions.ProductNotFoundException;
 import com.piyushmangave.backendproject.models.Product;
 import com.piyushmangave.backendproject.services.ProductService;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -15,7 +16,7 @@ public class ProductController
 {
     private ProductService productService;
 
-    public ProductController( @Qualifier("FakeStoreProductService") ProductService productService)
+    public ProductController( @Qualifier("dbProductService") ProductService productService)
     {
         this.productService = productService;
     }
@@ -66,7 +67,7 @@ public class ProductController
     public PatchProductResponseDto updateProduct(
             @PathVariable("id") Long productId,
             @RequestBody CreateProductDto productDto
-    )
+    ) throws ProductNotFoundException
     {
         Product product = productService.partialUpdateProduct(
                 productId,
